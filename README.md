@@ -47,16 +47,30 @@ flowchart LR
 
 | Project | What it is | Stack | Lesson |
 |---|---|---|---|
+| [**unity-lens**](https://github.com/cxnieto/unity-lens) | MCP server that lets Claude or any LLM client read and review a Unity project | Python · MCP · BM25 · Ollama · pytest | Measure before trusting: evals on my own games guided the fix for its false positives |
 | [**cross-games**](https://github.com/cxnieto/cross-games) | Real-time social network for gamers: chats, forums, stories, presence, Steam | TypeScript · Fastify · Socket.IO · Postgres · React | Layered back-end, raw parameterized SQL, idempotent migrations |
 | [**portafolio**](https://github.com/cxnieto/portafolio) | My portfolio, with an interactive walkthrough of NEO | React 19 · TypeScript · Vite | Teaching a system by making it visible |
 | [**mini-twitter-php**](https://github.com/cxnieto/mini-twitter-php) | Microblogging with auth, sessions and feeds | PHP 8 · PDO · MySQL | Session auth and prepared statements end to end |
-| [**pov-parkour-game**](https://github.com/cxnieto/pov-parkour-game) | First-person parkour speedrun inspired by Wipeout | Unity · C# | Game loops: state has to survive any input order |
+
+### Games
+
+Finished versions of my older projects, all in Unity 6 and C#, with the rules kept apart from the engine and tested.
+
+| Game | What it is |
+|---|---|
+| [**Wickwarden**](https://github.com/cxnieto/Wickwarden) | First-person horde shooter about keeping one candle lit |
+| [**Boomasaur**](https://github.com/cxnieto/Boomasaur) | Idle clicker: raise dinosaurs, then aim the meteor yourself |
+| [**Smorcery**](https://github.com/cxnieto/Smorcery) | Hand-drawn action platformer with 48 connected rooms |
+| [**Gridflare**](https://github.com/cxnieto/Gridflare) | Comic book street racer with cups, ghosts and a daily challenge |
+| [**Seedsort**](https://github.com/cxnieto/Seedsort) | Puzzle game about binary search trees |
+
+More: [Emberwisp](https://github.com/cxnieto/Emberwisp), [Parcelbot](https://github.com/cxnieto/Parcelbot), [Spinwake](https://github.com/cxnieto/Spinwake), [Moonfletch](https://github.com/cxnieto/Moonfletch), [Moplight](https://github.com/cxnieto/Moplight), [Clawbonk](https://github.com/cxnieto/Clawbonk).
 
 ## Experience
 
 - **Junior Developer, LUGANI S.A.** · Mar 2023 – present · part-time<br>
   Production systems alongside senior developers: root-cause debugging, QA and release validation. JavaScript · PHP · SQL · C++
-- **Lead Programmer, Latin American Game Jam** · [No Time To Do](https://ryquedev.itch.io/no-time-to-do)<br>
+- **Lead Programmer, Latin American Game Jam** · No Time To Do<br>
   Full game shipped in 9 days with a team of 3, among 100+ participants.
 - **Student Council President, UIPR Panama Campus** · Aug 2025 – Aug 2026
 - **B.S. Video Game Design & Development, Inter American University of Puerto Rico** · GPA 3.86 · Dean's List · Honors Program
@@ -65,7 +79,7 @@ flowchart LR
 
 | | |
 |---|---|
-| **Applied AI** | Python · Ollama · local LLMs · faster-whisper · Piper TTS · tool-using agents |
+| **Applied AI** | Python · Ollama · local LLMs · MCP · evals · faster-whisper · Piper TTS · tool-using agents |
 | **Back-end & data** | Node.js · TypeScript · Fastify · Socket.IO · PostgreSQL · SQLite · PHP · MySQL |
 | **Front-end** | React · Vite · Tailwind · HTML/CSS |
 | **Foundations** | C++ · C# · Unity · data structures · Git |
