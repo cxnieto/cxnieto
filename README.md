@@ -73,7 +73,7 @@ More: [Emberwisp](https://github.com/cxnieto/Emberwisp), [Parcelbot](https://git
 - **Lead Programmer, Latin American Game Jam** · No Time To Do<br>
   Full game shipped in 9 days with a team of 3, among 100+ participants.
 - **Student Council President, UIPR Panama Campus** · Aug 2025 – Aug 2026
-- **B.S. Video Game Design & Development, Inter American University of Puerto Rico** · GPA 3.86 · Dean's List · Honors Program
+- **B.S. Video Game Design & Development, Inter American University of Puerto Rico** · GPA 3.90 · Dean's List · Honors Program
 
 ## Stack
 

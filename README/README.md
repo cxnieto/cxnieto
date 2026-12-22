@@ -46,7 +46,7 @@ $ cookiefetch
 .::::;;cWMMx;:::;;;;:,kMMMl;:::,    Web: 'React', 'MySQL', 'Git'
  ;:::coc;c:;;::;::;0W0l0KOcc::::'   Location: 'Panama, UTC-5, remote'
  ,:;:WMN::;cKNNk;:;xOd,,;,KMX::::.  Shipped: 'No Time To Do' (9-day jam, lead dev)
- ,:::llc:;;lMMMK;::;okkl;;odl::::.  Other: 'Student Council President', 'GPA 3.86'
+ ,:::llc:;;lMMMK;::;okkl;;odl::::.  Other: 'Student Council President', 'GPA 3.90'
  .:::;dWMk;;:ll;::;cMMM0;XWXc;::,
   '::;dKXd;::;;;:;::lxd::OX0c;:;    contacts
    ,::;;;,lWMklNWK::;;;::;;;::;.    --------
@@ -60,7 +60,7 @@ Deepening right now: C++ systems programming and TypeScript on the web side.
 
 ## Beyond code
 
-Student Council President at UIPR Panama Campus, which is mostly an exercise in negotiating scope with people who did not read the spec. GPA 3.86, Dean's List, Honors Program.
+Student Council President at UIPR Panama Campus, which is mostly an exercise in negotiating scope with people who did not read the spec. GPA 3.90, Dean's List, Honors Program.
 
 I use Claude and Copilot daily. They make me faster at the parts I already understand, and I do not ship what I cannot explain.
 
