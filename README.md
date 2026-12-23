@@ -47,7 +47,12 @@ flowchart LR
 
 | Project | What it is | Stack | Lesson |
 |---|---|---|---|
+| [**toolgate**](https://github.com/cxnieto/toolgate) | Policy layer between an agent and its tools, also as a proxy for any MCP server. Stops prompt injection by checking where each argument came from | Python · MCP · TOML | Asking about everything isn't security: same attacks stopped with 5 interruptions instead of 20 |
+| [**cited-rag**](https://github.com/cxnieto/cited-rag) | Answers questions about a folder of Markdown in English or Spanish, cites the lines and removes what it can't back up | Python · RAG · ONNX · SQLite · FastAPI | My first hybrid search was worse than embeddings alone, and only the evals showed it |
 | [**unity-lens**](https://github.com/cxnieto/unity-lens) | MCP server that lets Claude or any LLM client read and review a Unity project | Python · MCP · BM25 · Ollama · pytest | Measure before trusting: evals on my own games guided the fix for its false positives |
+| [**evalgate**](https://github.com/cxnieto/evalgate) | Regression tests for prompts and models that tell a real drop from noise | Python · evals · CI | A build that fails on any drop is wrong half of the time |
+| [**invoice-lens**](https://github.com/cxnieto/invoice-lens) | Reads PDF invoices from Panama into validated data, with a review page for what it can't prove | Python · FastAPI · LLM | What matters isn't reading everything, it's not approving something wrong |
+| [**agent-arena**](https://github.com/cxnieto/agent-arena) | State machine, behavior tree, GOAP, MCTS and an LLM play the same tactics game ([watch](https://cxnieto.github.io/agent-arena/)) | TypeScript · MCTS · GOAP · LLM | Looking ahead beats rules written by hand: MCTS won 83% of its games |
 | [**cross-games**](https://github.com/cxnieto/cross-games) | Real-time social network for gamers: chats, forums, stories, presence, Steam | TypeScript · Fastify · Socket.IO · Postgres · React | Layered back-end, raw parameterized SQL, idempotent migrations |
 | [**portafolio**](https://github.com/cxnieto/portafolio) | My portfolio, with an interactive walkthrough of NEO | React 19 · TypeScript · Vite | Teaching a system by making it visible |
 | [**mini-twitter-php**](https://github.com/cxnieto/mini-twitter-php) | Microblogging with auth, sessions and feeds | PHP 8 · PDO · MySQL | Session auth and prepared statements end to end |
@@ -79,8 +84,8 @@ More: [Emberwisp](https://github.com/cxnieto/Emberwisp), [Parcelbot](https://git
 
 | | |
 |---|---|
-| **Applied AI** | Python · Ollama · local LLMs · MCP · evals · faster-whisper · Piper TTS · tool-using agents |
-| **Back-end & data** | Node.js · TypeScript · Fastify · Socket.IO · PostgreSQL · SQLite · PHP · MySQL |
+| **Applied AI** | Python · Ollama · local LLMs · RAG · MCP · evals · faster-whisper · Piper TTS · tool-using agents |
+| **Back-end & data** | Node.js · TypeScript · Fastify · Socket.IO · FastAPI · PostgreSQL · SQLite · PHP · MySQL |
 | **Front-end** | React · Vite · Tailwind · HTML/CSS |
 | **Foundations** | C++ · C# · Unity · data structures · Git |
 
