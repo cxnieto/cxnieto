@@ -20,7 +20,7 @@
 
 ## What I'm building: [NEO](https://github.com/cxnieto/neo)
 
-A voice assistant that runs **100% on your PC**. It listens, understands, acts and answers without sending your voice to any server.
+A voice assistant that runs **on your PC**. It listens, understands, acts and answers without sending your voice to any server.
 
 ```mermaid
 flowchart LR
@@ -35,13 +35,26 @@ flowchart LR
 | Stage | What it does | What I learned |
 |---|---|---|
 | **Listen** | Detects speech and drops silence before using the GPU | Cheap filtering before expensive processing is the best optimization |
-| **Wake** | Only reacts to "Neo"; everything else is ignored | Privacy is a design decision, not a setting |
+| **Wake** | Only reacts to "Neo"; everything else is transcribed locally and discarded | Privacy is a design decision, not a setting |
 | **Transcribe** | Whisper on GPU, CPU fallback | Every hardware dependency needs a plan B |
 | **Decide** | Deterministic rules first, local LLM only when needed | Not everything needs an LLM: rules are faster and predictable |
 | **Act** | PC control, SQLite memory, web, screen vision | A useful agent needs limits: risk tiers, audit log, voice ID |
 | **Speak** | Offline neural voice, interruptible | In voice UX, latency and barge-in matter more than the model |
 
 **[See the interactive case study →](https://christian-nieto.vercel.app/#neo)**
+
+### NEO 2.0 · beta
+
+Seven of the projects below now work together inside NEO. It is a [draft pull request](https://github.com/cxnieto/neo/pull/2); `main` is still 1.2.0.
+
+- Starts deciding after 300 ms of silence and only acts early on safe commands (**intent-router**)
+- A policy decides what the LLM may do, what needs my permission and what is denied (**toolgate**)
+- Answers from my course PDFs with the page, or says it isn't there (**study-tutor**, **cited-rag**)
+- Turns class recordings into deadlines for me to confirm, and survives a shutdown halfway (**class-scribe**, **durable-agent**)
+- Cloud off by default, with a daily spending limit if I turn it on (**llm-relay**)
+- Local web panel with history, latency per stage and the reason for each failure; Windows installer tested in CI
+
+Measured: on 192 test phrases written by an LLM, the trained router raises correct actions from 71 to 110 and lowers wrong ones from 5 to 3. Latency with a real voice is still to be measured.
 
 ## Other projects
 
@@ -105,7 +118,7 @@ More: [Emberwisp](https://github.com/cxnieto/Emberwisp), [Parcelbot](https://git
 ## Learning in public
 
 - **Now:** AI for Video Games (GAME 3400). State machines, behavior trees, GOAP, HTN and Markov chains: how agents decide.
-- **Next:** NEO 2.0, answering from my own notes (RAG) and measuring answer quality with automated evals.
+- **Now:** NEO 2.0. The beta is built; next is measuring its latency and its answers from my notes on my own PC.
 - **Next:** linear algebra and probability, to understand models instead of only using them.
 
 ---
