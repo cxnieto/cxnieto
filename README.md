@@ -45,7 +45,7 @@ flowchart LR
 
 ### NEO 2.0 · beta
 
-Seven of the projects below now work together inside NEO. It is a [draft pull request](https://github.com/cxnieto/neo/pull/2); `main` is still 1.2.0.
+Seven of the projects below now work together inside [NEO](https://github.com/cxnieto/neo).
 
 - Starts deciding after 300 ms of silence and only acts early on safe commands (**intent-router**)
 - A policy decides what the LLM may do, what needs my permission and what is denied (**toolgate**)
