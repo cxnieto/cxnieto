@@ -60,6 +60,7 @@ Measured: on 192 test phrases written by an LLM, the trained router raises corre
 
 | Project | What it is | Stack | Lesson |
 |---|---|---|---|
+| [**spanbook**](https://github.com/cxnieto/spanbook) | Self-hosted tracing and evaluation for LLM apps: Python SDK, versioned datasets, prompt comparison with statistics and a CI gate | Python · FastAPI · Postgres · React · TypeScript · Docker | A judge that makes mistakes hides real drops, so it has to be calibrated against human labels first |
 | [**toolgate**](https://github.com/cxnieto/toolgate) | Policy layer between an agent and its tools, also as a proxy for any MCP server. Stops prompt injection by checking where each argument came from | Python · MCP · TOML | Asking about everything isn't security: same attacks stopped with 5 interruptions instead of 20 |
 | [**cited-rag**](https://github.com/cxnieto/cited-rag) | Answers questions about a folder of Markdown in English or Spanish, cites the lines and removes what it can't back up | Python · RAG · ONNX · SQLite · FastAPI | My first hybrid search was worse than embeddings alone, and only the evals showed it |
 | [**unity-lens**](https://github.com/cxnieto/unity-lens) | MCP server that lets Claude or any LLM client read and review a Unity project | Python · MCP · BM25 · Ollama · pytest | Measure before trusting: evals on my own games guided the fix for its false positives |
