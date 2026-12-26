@@ -100,6 +100,23 @@ Measured: on 192 test phrases written by an LLM, the trained router raises corre
 | [**street-watch**](https://github.com/cxnieto/street-watch) | Street-damage reports with photo checks, repeat detection and a repair queue | Python · FastAPI · CV · LLM | Rules missed lowercase streets; a model forced to quote fixed most |
 | [**code-atlas**](https://github.com/cxnieto/code-atlas) | Call map, change impact and a reading tour for Python projects, checked against traced test runs | Python · AST · LLM | Static analysis needs a runtime check: 821 of 946 real calls found |
 
+### Developer tools
+
+None of them uses an AI model. Each README says what was measured and what was not.
+
+| Project | What it is | Stack | Lesson |
+|---|---|---|---|
+| [**will-it-break**](https://github.com/cxnieto/will-it-break) | Before you upgrade a Python library, shows which of your lines would stop working, with a small program that proves it | Python · AST · uv | Running beats guessing: broken lines found in 15 of 16 real projects, and 81 of 86 were later changed by the projects themselves |
+| [**neveroffline**](https://github.com/cxnieto/neveroffline) | Adds an offline mode to an existing website and proves nothing is lost by breaking the connection while it is used | JavaScript · service worker · SQLite | 500 of 500 writes arrived once with the server's help; without it, 100 arrived more than once |
+| [**whytrace**](https://github.com/cxnieto/whytrace) | Click a wrong value on screen and get the line that caused it, from React to SQL | React · Python · FastAPI · AST | Changing a value and looking at the screen proves more than reading the code |
+| [**twinport**](https://github.com/cxnieto/twinport) | Uses an old app and its rewrite at the same time and shows where they answer differently | Python · PHP · FastAPI | Use the old app twice, or its own noise looks like a bug |
+| [**headroom**](https://github.com/cxnieto/headroom) | Predicts how much faster an asyncio program would get before you optimize it | Python · asyncio · simulation | A profiler's percentage is not what you would gain |
+| [**by-example**](https://github.com/cxnieto/by-example) | Cleans a spreadsheet from a few example results, in the browser | JavaScript · program synthesis | Knowing when to doubt matters: 84% of 177 held-out tasks with five examples, 31% with one |
+| [**dress-rehearsal**](https://github.com/cxnieto/dress-rehearsal) | Rehearses a Postgres change on a copy under traffic and says what would stop | Python · PostgreSQL | A quick change can still stop the whole app because of its lock |
+| [**fix-this-page**](https://github.com/cxnieto/fix-this-page) | Browser extension that repairs pale text, unnamed buttons and controls the keyboard cannot reach | JavaScript · WCAG · axe-core | A tool can check that a button has a name, not that it is the right one |
+| [**run-anything**](https://github.com/cxnieto/run-anything) | Works out how to start a repository and supplies what is missing | Python · Node.js · uv | Installing libraries as they were on the day of the last commit fixes more than any trick |
+| [**samemachine**](https://github.com/cxnieto/samemachine) | Finds which difference between two computers makes a program fail on one of them | Python · delta debugging | Sometimes the cause can only be proved from the other side |
+
 ### Full-stack
 
 | Project | What it is | Stack | Lesson |
