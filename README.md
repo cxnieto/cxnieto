@@ -58,30 +58,52 @@ Measured: on 192 test phrases written by an LLM, the trained router raises corre
 
 ## Other projects
 
+### Agents and MCP
+
+| Project | What it is | Stack | Lesson |
+|---|---|---|---|
+| [**durable-agent**](https://github.com/cxnieto/durable-agent) | Agents that survive a crash at any point and don't repeat what they already did | Python · agents · SQLite · fault injection | The hard part is the step left halfway: sometimes the right answer is to ask a person |
+| [**toolgate**](https://github.com/cxnieto/toolgate) | Policy layer between an agent and its tools, also as a proxy for any MCP server. Stops prompt injection by checking where each argument came from | Python · MCP · TOML | Asking about everything isn't security: same attacks stopped with 5 interruptions instead of 20 |
+| [**bug-fixer**](https://github.com/cxnieto/bug-fixer) | Agent that goes from a GitHub issue to a pull request only a person can send: reproduces the bug with a test, fixes it, checks it in Docker | Python · agents · LLM · Docker · SWE-bench | Measure against a simple baseline: 6 of 60 on SWE-bench Lite, against 5 for one answer of the same 14B model |
+| [**unity-lens**](https://github.com/cxnieto/unity-lens) | MCP server that lets Claude or any LLM client read and review a Unity project | Python · MCP · BM25 · Ollama · pytest | Measure before trusting: evals on my own games guided the fix for its false positives |
+| [**grounded-npc**](https://github.com/cxnieto/grounded-npc) · [play](https://github.com/cxnieto/grounded-npc/releases/latest) | Unity 6 characters that talk with a local LLM: the model proposes, a judge checks it and GOAP plans it. Per-character memory and a playable demo | Unity 6 · C# · GOAP · Ollama · BM25 | The model proposes, the game decides. 20 held-out requests, three times each: 21 of 30 done, and no unwanted change in the other 30 |
+| [**agent-arena**](https://github.com/cxnieto/agent-arena) | State machine, behavior tree, GOAP, MCTS and an LLM play the same tactics game ([watch](https://cxnieto.github.io/agent-arena/)) | TypeScript · MCTS · GOAP · LLM | Looking ahead beats rules written by hand: MCTS won 83% of its games |
+
+### RAG, evaluation and serving
+
 | Project | What it is | Stack | Lesson |
 |---|---|---|---|
 | [**spanbook**](https://github.com/cxnieto/spanbook) | Self-hosted tracing and evaluation for LLM apps: Python SDK, versioned datasets, prompt comparison with statistics and a CI gate | Python · FastAPI · Postgres · React · TypeScript · Docker | A judge that makes mistakes hides real drops, so it has to be calibrated against human labels first |
-| [**toolgate**](https://github.com/cxnieto/toolgate) | Policy layer between an agent and its tools, also as a proxy for any MCP server. Stops prompt injection by checking where each argument came from | Python · MCP · TOML | Asking about everything isn't security: same attacks stopped with 5 interruptions instead of 20 |
 | [**cited-rag**](https://github.com/cxnieto/cited-rag) | Answers questions about a folder of Markdown in English or Spanish, cites the lines and removes what it can't back up | Python · RAG · ONNX · SQLite · FastAPI | My first hybrid search was worse than embeddings alone, and only the evals showed it |
-| [**unity-lens**](https://github.com/cxnieto/unity-lens) | MCP server that lets Claude or any LLM client read and review a Unity project | Python · MCP · BM25 · Ollama · pytest | Measure before trusting: evals on my own games guided the fix for its false positives |
 | [**evalgate**](https://github.com/cxnieto/evalgate) | Regression tests for prompts and models that tell a real drop from noise | Python · evals · CI | A build that fails on any drop is wrong half of the time |
-| [**invoice-lens**](https://github.com/cxnieto/invoice-lens) | Reads PDF invoices from Panama into validated data, with a review page for what it can't prove | Python · FastAPI · LLM | What matters isn't reading everything, it's not approving something wrong |
-| [**grounded-npc**](https://github.com/cxnieto/grounded-npc) · [play](https://github.com/cxnieto/grounded-npc/releases/latest) | Unity 6 characters that talk with a local LLM: the model proposes, a judge checks it and GOAP plans it. Per-character memory and a playable demo | Unity 6 · C# · GOAP · Ollama · BM25 | The model proposes, the game decides. 20 held-out requests, three times each: 21 of 30 done, and no unwanted change in the other 30 |
-| [**agent-arena**](https://github.com/cxnieto/agent-arena) | State machine, behavior tree, GOAP, MCTS and an LLM play the same tactics game ([watch](https://cxnieto.github.io/agent-arena/)) | TypeScript · MCTS · GOAP · LLM | Looking ahead beats rules written by hand: MCTS won 83% of its games |
+| [**llm-relay**](https://github.com/cxnieto/llm-relay) | Gateway for LLM APIs with fallback, cache, metrics and budgets that hold under load | Python · FastAPI · streaming | A spending limit only works if it holds with many calls at once |
+| [**ask-sql**](https://github.com/cxnieto/ask-sql) | Questions in Spanish or English to safe SQL, always visible | Python · LLM · SQLite · evals | Showing the values of the columns helped more than a bigger model |
+
+### Models: training and inference
+
+| Project | What it is | Stack | Lesson |
+|---|---|---|---|
+| [**intent-router**](https://github.com/cxnieto/intent-router) | Trained classifier that decides in about 3 ms if a voice command needs an LLM | Python · NumPy · embeddings · ONNX | Knowing when not to act: 2 wrong actions, against 16 with rules and 28 with a 7B LLM |
+| [**bare-llm**](https://github.com/cxnieto/bare-llm) | Runs Qwen2.5 1.5B and SmolLM2 from scratch, with no libraries, checked token by token against transformers and llama.cpp | C++20 · transformer · GGUF | Text that sounds right proves nothing: compare every token with a reference |
 | [**aula-lm**](https://github.com/cxnieto/aula-lm) | Qwen2.5 1.5B fine-tuned with LoRA to help students in Spanish, against the original with the same evaluation | PyTorch · LoRA · evals · GGUF | Not better by my own rules: study plans 58% to 96%, instruction following 33% to 25% |
 | [**cuentista**](https://github.com/cxnieto/cuentista) | Spanish story model trained from scratch, exported to GGUF and run by bare-llm | PyTorch · GGUF · C++ | Training and serving must agree: 52/52 same top token |
 | [**dreamcart**](https://github.com/cxnieto/dreamcart) · [play](https://cxnieto.github.io/dreamcart/) | A Breakout dreamed by a neural network, playable in the browser next to the real game | PyTorch · ONNX · WebAssembly | Models trained only on real frames collapse on their own mistakes |
-| [**code-atlas**](https://github.com/cxnieto/code-atlas) | Call map, change impact and a reading tour for Python projects, checked against traced test runs | Python · AST · LLM | Static analysis needs a runtime check: 821 of 946 real calls found |
+
+### Apps
+
+| Project | What it is | Stack | Lesson |
+|---|---|---|---|
+| [**study-tutor**](https://github.com/cxnieto/study-tutor) | Local app that turns course PDFs into a guide, cited cards and a daily spaced review | Python · FastAPI · SQLite · FSRS | Read what the model answers, don't just count it |
 | [**class-scribe**](https://github.com/cxnieto/class-scribe) | Tasks, dates and decisions with their minute from class or meeting recordings | Python · Whisper · LLM | Keep a held-out set: 27/27 tuned vs 6/11 new |
 | [**contract-diff**](https://github.com/cxnieto/contract-diff) | Clause-aware comparison of contract versions: money, deadlines, duties | Python · NLP · LLM | Small models put changes under the wrong clause; check every line |
+| [**invoice-lens**](https://github.com/cxnieto/invoice-lens) | Reads PDF invoices from Panama into validated data, with a review page for what it can't prove | Python · FastAPI · LLM | What matters isn't reading everything, it's not approving something wrong |
 | [**street-watch**](https://github.com/cxnieto/street-watch) | Street-damage reports with photo checks, repeat detection and a repair queue | Python · FastAPI · CV · LLM | Rules missed lowercase streets; a model forced to quote fixed most |
-| [**bug-fixer**](https://github.com/cxnieto/bug-fixer) | Agent that goes from a GitHub issue to a pull request only a person can send: reproduces the bug with a test, fixes it, checks it in Docker | Python · agents · LLM · Docker · SWE-bench | Measure against a simple baseline: 6 of 60 on SWE-bench Lite, against 5 for one answer of the same 14B model |
-| [**study-tutor**](https://github.com/cxnieto/study-tutor) | Local app that turns course PDFs into a guide, cited cards and a daily spaced review | Python · FastAPI · SQLite · FSRS | Read what the model answers, don't just count it |
-| [**durable-agent**](https://github.com/cxnieto/durable-agent) | Agents that survive a crash at any point and don't repeat what they already did | Python · agents · SQLite · fault injection | The hard part is the step left halfway: sometimes the right answer is to ask a person |
-| [**intent-router**](https://github.com/cxnieto/intent-router) | Trained classifier that decides in about 3 ms if a voice command needs an LLM | Python · NumPy · embeddings · ONNX | Knowing when not to act: 2 wrong actions, against 16 with rules and 28 with a 7B LLM |
-| [**bare-llm**](https://github.com/cxnieto/bare-llm) | Runs Qwen2.5 1.5B and SmolLM2 from scratch, with no libraries, checked token by token against transformers and llama.cpp | C++20 · transformer · GGUF | Text that sounds right proves nothing: compare every token with a reference |
-| [**ask-sql**](https://github.com/cxnieto/ask-sql) | Questions in Spanish or English to safe SQL, always visible | Python · LLM · SQLite · evals | Showing the values of the columns helped more than a bigger model |
-| [**llm-relay**](https://github.com/cxnieto/llm-relay) | Gateway for LLM APIs with fallback, cache, metrics and budgets that hold under load | Python · FastAPI · streaming | A spending limit only works if it holds with many calls at once |
+| [**code-atlas**](https://github.com/cxnieto/code-atlas) | Call map, change impact and a reading tour for Python projects, checked against traced test runs | Python · AST · LLM | Static analysis needs a runtime check: 821 of 946 real calls found |
+
+### Full-stack
+
+| Project | What it is | Stack | Lesson |
+|---|---|---|---|
 | [**cross-games**](https://github.com/cxnieto/cross-games) | Real-time social network for gamers: chats, forums, stories, presence, Steam | TypeScript · Fastify · Socket.IO · Postgres · React | Layered back-end, raw parameterized SQL, idempotent migrations |
 | [**portafolio**](https://github.com/cxnieto/portafolio) | My portfolio, with an interactive walkthrough of NEO | React 19 · TypeScript · Vite | Teaching a system by making it visible |
 | [**mini-twitter-php**](https://github.com/cxnieto/mini-twitter-php) | Microblogging with auth, sessions and feeds | PHP 8 · PDO · MySQL | Session auth and prepared statements end to end |
@@ -102,25 +124,25 @@ More: [Emberwisp](https://github.com/cxnieto/Emberwisp), [Parcelbot](https://git
 
 ## Experience
 
-- **Junior Developer, LUGANI S.A.** · Mar 2023 – present · part-time<br>
+- **Junior Developer, LUGANI S.A** · Mar 2023 – present · part-time<br>
   Production systems alongside senior developers: root-cause debugging, QA and release validation. JavaScript · PHP · SQL · C++
 - **Lead Programmer, Latin American Game Jam** · No Time To Do<br>
   Full game shipped in 9 days with a team of 3, among 100+ participants.
 - **Student Council President, UIPR Panama Campus** · Aug 2025 – Aug 2026
-- **B.S. Video Game Design & Development, Inter American University of Puerto Rico** · GPA 3.90 · Dean's List · Honors Program
+- **B.S. Video Game Design & Development, Inter American University of Puerto Rico** · GPA 3.90 · Dean's List · Honors Program<br>
+  Data structures, C++ OOP, databases, web programming and AI for video games (behavior trees, GOAP, HTN, Markov chains)
 
 ## Stack
 
 | | |
 |---|---|
-| **Applied AI** | Python · Ollama · local LLMs · RAG · MCP · evals · faster-whisper · Piper TTS · tool-using agents |
+| **Applied AI** | Python · tool-using agents · RAG · MCP · evals · embeddings · PyTorch · LoRA · ONNX · Ollama · local LLMs · faster-whisper · Piper TTS |
 | **Back-end & data** | Node.js · TypeScript · Fastify · Socket.IO · FastAPI · PostgreSQL · SQLite · PHP · MySQL |
 | **Front-end** | React · Vite · Tailwind · HTML/CSS |
-| **Foundations** | C++ · C# · Unity · data structures · Git |
+| **Foundations** | C++ · C# · Unity · data structures · Git · Docker · GitHub Actions |
 
 ## Learning in public
 
-- **Now:** AI for Video Games (GAME 3400). State machines, behavior trees, GOAP, HTN and Markov chains: how agents decide.
 - **Now:** NEO 2.0. The beta is built; next is measuring its latency and its answers from my notes on my own PC.
 - **Next:** linear algebra and probability, to understand models instead of only using them.
 
