@@ -114,7 +114,7 @@ None of them uses an AI model. Each README says what was measured and what was n
 | [**by-example**](https://github.com/cxnieto/by-example) | Cleans a spreadsheet from a few example results, in the browser | JavaScript · program synthesis | Knowing when to doubt matters: 84% of 177 held-out tasks with five examples, 31% with one |
 | [**dress-rehearsal**](https://github.com/cxnieto/dress-rehearsal) | Rehearses a Postgres change on a copy under traffic and says what would stop | Python · PostgreSQL | A quick change can still stop the whole app because of its lock |
 | [**fix-this-page**](https://github.com/cxnieto/fix-this-page) | Browser extension that repairs pale text, unnamed buttons and controls the keyboard cannot reach | JavaScript · WCAG · axe-core | A tool can check that a button has a name, not that it is the right one |
-| [**run-anything**](https://github.com/cxnieto/run-anything) | Works out how to start a repository and supplies what is missing | Python · Node.js · uv | Installing libraries as they were on the day of the last commit fixes more than any trick |
+| **run-anything** (private) | Works out how to start a repository and supplies what is missing | Python · Node.js · uv | Installing libraries as they were on the day of the last commit fixes more than any trick |
 | [**samemachine**](https://github.com/cxnieto/samemachine) | Finds which difference between two computers makes a program fail on one of them | Python · delta debugging | Sometimes the cause can only be proved from the other side |
 
 ### Full-stack
