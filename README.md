@@ -93,6 +93,11 @@ Measured: on 192 test phrases written by an LLM, the trained router raises corre
 
 | Project | What it is | Stack | Lesson |
 |---|---|---|---|
+| [**nodo**](https://github.com/cxnieto/nodo) | Launcher that installs, checks, updates and opens my eleven games and my programs, with an MCP server so an agent can drive it | Electron · TypeScript · React · MCP | A failed update must leave the old version working |
+| [**lienzo**](https://github.com/cxnieto/lienzo) | Layered photo editor in the browser: masks, PSD, background removal on the device and written orders | TypeScript · Canvas · ONNX | Not every order needs an LLM: rules understood 45 of 50 new phrases, written by an AI |
+| [**surco**](https://github.com/cxnieto/surco) | Music player without ads that maps songs by how they sound | TypeScript · Web Audio · DSP | Tempo detectors mistake double and half: 38 of 48 exact on generated songs |
+| [**criba**](https://github.com/cxnieto/criba) | Finds copies, similar photos and junk across folders, OneDrive and Google Drive. Not tried on real accounts yet | Python · rclone · SQLite | Read the file again right before moving it to the trash |
+| [**ganga**](https://github.com/cxnieto/ganga) | Chrome extension that tells real Amazon deals from inflated discounts. Tested on made-up pages, not the live site | JavaScript · Chrome extension | Better to miss a deal than to name the wrong product: 21 of 25 new titles right, 1 wrong |
 | [**study-tutor**](https://github.com/cxnieto/study-tutor) | Local app that turns course PDFs into a guide, cited cards and a daily spaced review | Python · FastAPI · SQLite · FSRS | Read what the model answers, don't just count it |
 | [**class-scribe**](https://github.com/cxnieto/class-scribe) | Tasks, dates and decisions with their minute from class or meeting recordings | Python · Whisper · LLM | Keep a held-out set: 27/27 tuned vs 6/11 new |
 | [**contract-diff**](https://github.com/cxnieto/contract-diff) | Clause-aware comparison of contract versions: money, deadlines, duties | Python · NLP · LLM | Small models put changes under the wrong clause; check every line |
