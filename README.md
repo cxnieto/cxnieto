@@ -94,14 +94,16 @@ Measured: on 192 test phrases written by an LLM, the trained router raises corre
 | Project | What it is | Stack | Lesson |
 |---|---|---|---|
 | [**nodo**](https://github.com/cxnieto/nodo) | Launcher that installs, checks, updates and opens my eleven games and my programs, with an MCP server so an agent can drive it | Electron · TypeScript · React · MCP | A failed update must leave the old version working |
-| [**lienzo**](https://github.com/cxnieto/lienzo) | Layered photo editor in the browser: masks, PSD, background removal on the device and written orders | TypeScript · Canvas · ONNX | Not every order needs an LLM: rules understood 45 of 50 new phrases, written by an AI |
-| [**surco**](https://github.com/cxnieto/surco) | Music player without ads that maps songs by how they sound | TypeScript · Web Audio · DSP | Tempo detectors mistake double and half: 38 of 48 exact on generated songs |
-| [**criba**](https://github.com/cxnieto/criba) | Finds copies, similar photos and junk across folders, OneDrive and Google Drive. Not tried on real accounts yet | Python · rclone · SQLite | Read the file again right before moving it to the trash |
+| [**lienzo**](https://github.com/cxnieto/lienzo) · [try it](https://cxnieto.github.io/lienzo/) | Layered photo editor in the browser: masks, PSD, background removal on the device and written orders | TypeScript · Canvas · ONNX | Not every order needs an LLM: rules understood 45 of 50 new phrases, written by an AI |
+| [**surco**](https://github.com/cxnieto/surco) · [try it](https://cxnieto.github.io/surco/) | Music player without ads that maps songs by how they sound | TypeScript · Web Audio · DSP | Tempo detectors mistake double and half: 38 of 48 exact on generated songs |
+| [**criba**](https://github.com/cxnieto/criba) | Finds copies, old versions, similar photos and junk across folders, OneDrive and Google Drive. Not tried on real accounts yet | Python · rclone · SQLite | Read the file again right before moving it to the trash: 460 simulated cleanups, 290 with a failing connection, and the last copy was never lost |
+| [**llavero**](https://github.com/cxnieto/llavero) | One encrypted place for API keys, passwords and 6-digit codes, opened with the fingerprint of the phone. No outside audit | Electron · cryptography · WebAuthn | Say the limits first: it was tested with a simulated phone |
 | [**ganga**](https://github.com/cxnieto/ganga) | Chrome extension that tells real Amazon deals from inflated discounts. Tested on made-up pages, not the live site | JavaScript · Chrome extension | Better to miss a deal than to name the wrong product: 21 of 25 new titles right, 1 wrong |
-| [**study-tutor**](https://github.com/cxnieto/study-tutor) | Local app that turns course PDFs into a guide, cited cards and a daily spaced review | Python · FastAPI · SQLite · FSRS | Read what the model answers, don't just count it |
+| [**study-tutor**](https://github.com/cxnieto/study-tutor) | Local app that turns course PDFs, photos and photocopies into a guide, cited cards and a daily spaced review | Python · FastAPI · SQLite · FSRS | Read what the model answers, don't just count it |
 | [**class-scribe**](https://github.com/cxnieto/class-scribe) | Tasks, dates and decisions with their minute from class or meeting recordings | Python · Whisper · LLM | Keep a held-out set: 27/27 tuned vs 6/11 new |
-| [**contract-diff**](https://github.com/cxnieto/contract-diff) | Clause-aware comparison of contract versions: money, deadlines, duties | Python · NLP · LLM | Small models put changes under the wrong clause; check every line |
-| [**invoice-lens**](https://github.com/cxnieto/invoice-lens) | Reads PDF invoices from Panama into validated data, with a review page for what it can't prove | Python · FastAPI · LLM | What matters isn't reading everything, it's not approving something wrong |
+| [**contract-diff**](https://github.com/cxnieto/contract-diff) | Clause-aware comparison of contract versions, also on scanned paper: money, deadlines, duties | Python · NLP · LLM | Small models put changes under the wrong clause; check every line |
+| [**invoice-lens**](https://github.com/cxnieto/invoice-lens) | Reads invoices from Panama, as PDF or scans, into validated data, with a review page for what it can't prove | Python · FastAPI · LLM | What matters isn't reading everything, it's not approving something wrong |
+| [**legible**](https://github.com/cxnieto/legible) | Reads scanned pages in Spanish and English on the device. contract-diff, study-tutor, invoice-lens and criba use it | Python · ONNX · NumPy | The order and the angle of the page matter as much as the letters: 0.31% wrong on 70 generated pages, still to be measured on real paper |
 | [**street-watch**](https://github.com/cxnieto/street-watch) | Street-damage reports with photo checks, repeat detection and a repair queue | Python · FastAPI · CV · LLM | Rules missed lowercase streets; a model forced to quote fixed most |
 | [**code-atlas**](https://github.com/cxnieto/code-atlas) | Call map, change impact and a reading tour for Python projects, checked against traced test runs | Python · AST · LLM | Static analysis needs a runtime check: 821 of 946 real calls found |
 
@@ -132,7 +134,7 @@ None of them uses an AI model. Each README says what was measured and what was n
 
 ### Games
 
-Finished versions of my older projects, all in Unity 6 and C#, with the rules kept apart from the engine and tested.
+Finished versions of my older projects, in Unity 6 and C# except the last one, which runs in the browser. The rules are kept apart from the engine and tested.
 
 | Game | What it is |
 |---|---|
@@ -141,6 +143,7 @@ Finished versions of my older projects, all in Unity 6 and C#, with the rules ke
 | [**Smorcery**](https://github.com/cxnieto/Smorcery) | Hand-drawn action platformer with 48 connected rooms |
 | [**Gridflare**](https://github.com/cxnieto/Gridflare) | Comic book street racer with cups, ghosts and a daily challenge |
 | [**Seedsort**](https://github.com/cxnieto/Seedsort) | Puzzle game about binary search trees |
+| [**¡Ya casi llego!**](https://github.com/cxnieto/ya-casi-llego) · [play](https://christian-nieto.vercel.app/ya-casi-llego/index.html) | 3D board game for the browser, alone or online. Based on the printed game I made with Josef Tercero-Davis |
 
 More: [Emberwisp](https://github.com/cxnieto/Emberwisp), [Parcelbot](https://github.com/cxnieto/Parcelbot), [Spinwake](https://github.com/cxnieto/Spinwake), [Moonfletch](https://github.com/cxnieto/Moonfletch), [Moplight](https://github.com/cxnieto/Moplight), [Clawbonk](https://github.com/cxnieto/Clawbonk).
 
